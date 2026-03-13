@@ -83,10 +83,13 @@ export default function Contact() {
                 Please fill out the form below and we&apos;ll get back to you as soon as possible.
               </p>
               <form
-                action="https://formspree.io/f/sales@millwood-cabinetry.com"
+                action="https://formsubmit.co/sales@millwood-cabinetry.com"
                 method="POST"
                 className="space-y-6"
               >
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_next" value="https://millwood-cabinetry.com/contact" />
+                <input type="hidden" name="_subject" value="New Contact Form Submission — Millwood Cabinetry" />
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
