@@ -6,7 +6,6 @@ import Image from 'next/image'
 interface GalleryImage {
   src: string
   alt: string
-  group: string
 }
 
 interface GalleryGridProps {
@@ -15,22 +14,18 @@ interface GalleryGridProps {
 
 export default function GalleryGrid({ images }: GalleryGridProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
-  const [filter, setFilter] = useState<string>('All')
-
-  const groups = ['All', ...Array.from(new Set(images.map((i) => i.group)))]
-  const filtered = filter === 'All' ? images : images.filter((i) => i.group === filter)
 
   const closeLightbox = useCallback(() => setLightboxIdx(null), [])
   const prev = useCallback(() => {
     if (lightboxIdx !== null) {
-      setLightboxIdx((lightboxIdx - 1 + filtered.length) % filtered.length)
+      setLightboxIdx((lightboxIdx - 1 + images.length) % images.length)
     }
-  }, [lightboxIdx, filtered.length])
+  }, [lightboxIdx, images.length])
   const next = useCallback(() => {
     if (lightboxIdx !== null) {
-      setLightboxIdx((lightboxIdx + 1) % filtered.length)
+      setLightboxIdx((lightboxIdx + 1) % images.length)
     }
-  }, [lightboxIdx, filtered.length])
+  }, [lightboxIdx, images.length])
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -55,26 +50,9 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
 
   return (
     <>
-      {/* Filter Buttons */}
-      <div className="flex flex-wrap justify-center gap-3 mb-12">
-        {groups.map((group) => (
-          <button
-            key={group}
-            onClick={() => { setFilter(group); setLightboxIdx(null) }}
-            className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
-              filter === group
-                ? 'bg-[#1a1a1a] text-white'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            {group}
-          </button>
-        ))}
-      </div>
-
       {/* Masonry Grid */}
       <div className="gallery-grid">
-        {filtered.map((image, idx) => (
+        {images.map((image, idx) => (
           <div
             key={image.src}
             className="cursor-pointer group"
@@ -130,15 +108,15 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
 
           <div className="max-w-5xl max-h-[90vh] mx-4" onClick={(e) => e.stopPropagation()}>
             <Image
-              src={filtered[lightboxIdx].src}
-              alt={filtered[lightboxIdx].alt}
+              src={images[lightboxIdx].src}
+              alt={images[lightboxIdx].alt}
               width={1200}
               height={800}
               className="max-h-[85vh] w-auto h-auto object-contain rounded-lg"
               priority
             />
             <p className="text-white/70 text-center mt-3 text-sm">
-              {filtered[lightboxIdx].alt} · {lightboxIdx + 1} / {filtered.length}
+              {images[lightboxIdx].alt} · {lightboxIdx + 1} / {images.length}
             </p>
           </div>
         </div>

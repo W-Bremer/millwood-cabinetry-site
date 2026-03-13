@@ -6,24 +6,14 @@ import Link from 'next/link'
 
 const slides = [
   {
-    image: '/images/gallery/hickory 1.jpg',
+    image: '/images/hero-img-1.jpg',
     title: '#1 Cabinet Company in Missouri',
     subtitle: 'Handcrafted luxury cabinetry for discerning homeowners',
   },
   {
-    image: '/images/gallery/417 build.jpg',
+    image: '/images/hero-img-2.jpg',
     title: 'Elevate Your Home With Bespoke Cabinetry',
     subtitle: 'Custom designs that reflect your unique style',
-  },
-  {
-    image: '/images/gallery/ap siler.jpg',
-    title: '#1 Choice for Custom Homes',
-    subtitle: 'Premium materials, masterful craftsmanship',
-  },
-  {
-    image: '/images/gallery/DR HCH 1.jpg',
-    title: "Springfield's Luxury Cabinetry Experts",
-    subtitle: 'Where vision meets exceptional design',
   },
 ]
 
