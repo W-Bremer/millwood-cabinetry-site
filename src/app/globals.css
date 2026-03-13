@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f5f0e8;
+  --color-gold: #c9a96e;
+  --color-dark: #1a1a1a;
+  --color-darker: #0d0d0d;
+  --color-medium: #2a2a2a;
+  --color-light-gray: #f7f7f7;
+  --font-sans: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Hero slider animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+/* Lightbox */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Masonry-ish grid */
+.gallery-grid {
+  columns: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .gallery-grid { columns: 2; }
+}
+
+@media (min-width: 1024px) {
+  .gallery-grid { columns: 3; }
+}
+
+@media (min-width: 1280px) {
+  .gallery-grid { columns: 4; }
+}
+
+.gallery-grid > div {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
