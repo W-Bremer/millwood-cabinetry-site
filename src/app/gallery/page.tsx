@@ -1,24 +1,26 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
 import GalleryGrid from '@/components/GalleryGrid'
+import ProjectShowcase from '@/components/ProjectShowcase'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
+import { featuredProjects, remainingProjectImages, type GalleryImage } from '@/data/projects'
 
 export const metadata: Metadata = {
   title: 'Custom Cabinetry Gallery — Kitchen & Bathroom Projects | Millwood Cabinetry',
   description:
-    'Browse 35+ custom cabinetry projects by Millwood Cabinetry in Springfield, MO. See our handcrafted kitchen cabinets, bathroom vanities, hickory builds, and luxury storage solutions.',
+    'Browse 180+ photos of custom cabinetry by Millwood Cabinetry in Springfield, MO — handcrafted kitchens, bathroom vanities, wet bars, closets and built-ins.',
   alternates: {
     canonical: 'https://millwood-cabinetry.com/gallery/',
   },
   openGraph: {
     title: 'Custom Cabinetry Gallery | Millwood Cabinetry',
     description:
-      'Browse 35+ custom cabinetry projects handcrafted in Springfield, MO.',
+      'Browse 180+ photos of custom cabinetry handcrafted in Springfield, MO.',
     url: 'https://millwood-cabinetry.com/gallery/',
   },
 }
 
-const galleryImages = [
+const existingImages: GalleryImage[] = [
   // Existing projects (minus removed images)
   { src: '/images/gallery/417 build 1.jpg', alt: 'Handcrafted cabinetry detail - 417 Build custom kitchen' },
   { src: '/images/gallery/417 build 2.jpg', alt: 'Premium cabinet finish - 417 Build Springfield MO project' },
@@ -126,6 +128,26 @@ const galleryImages = [
   { src: '/images/gallery/75-DSC09974.jpg', alt: 'Premium custom cabinetry by Millwood Cabinetry' },
 ]
 
+// Strongest existing shots lead the wall; the rest follow in their original order.
+const existingBestSrcs = [
+  'DR HCH.jpg', '01-DSC09470.jpg', '417 build 4.jpg', '42-DSC09752.jpg', 'veto 3.jpg',
+  '04-DSC09485.jpg', 'ap siler.jpg', 'hickory 3.jpg', 'DR HCH 3.jpg', '417 build 6.jpg',
+  '43-DSC09759.jpg', 'veto 9.jpg', '03-DSC09482.jpg', 'veto 8.jpg', '34-DSC09685.jpg',
+  'DR HCH 1.jpg', 'hickory.jpg', '64-DSC09899.jpg', '417 build 2.jpg', 'ap siler 1.jpg',
+].map((f) => `/images/gallery/${f}`)
+const existingBest = existingBestSrcs.map((src) => existingImages.find((i) => i.src === src)!).filter(Boolean)
+const existingRest = existingImages.filter((i) => !existingBestSrcs.includes(i.src))
+
+// Mix featured-project photos through the whole wall: A, B, existing, A, B, existing…
+function weave(...queues: GalleryImage[][]) {
+  const qs = queues.map((q) => [...q])
+  const out: GalleryImage[] = []
+  while (qs.some((q) => q.length)) for (const q of qs) if (q.length) out.push(q.shift()!)
+  return out
+}
+const [projectA, projectB] = featuredProjects.map(remainingProjectImages)
+const galleryImages = weave(projectA, projectB, [...existingBest, ...existingRest])
+
 export default function Gallery() {
   return (
     <>
@@ -139,6 +161,14 @@ export default function Gallery() {
       />
 
       <section className="py-20 lg:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 lg:space-y-32">
+          {featuredProjects.map((project) => (
+            <ProjectShowcase key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 lg:py-28 bg-[#f7f7f7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">

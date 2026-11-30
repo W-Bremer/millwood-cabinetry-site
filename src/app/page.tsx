@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import HeroSlider from '@/components/HeroSlider'
+import FeaturedWork from '@/components/FeaturedWork'
 
 export const metadata: Metadata = {
-  title: 'Millwood Cabinetry | #1 Custom Cabinet Company in Springfield, MO',
+  title: 'Millwood Cabinetry | Custom Cabinetry in Springfield, MO',
   description:
-    'Millwood Cabinetry is Springfield, MO\'s premier custom cabinet maker. Handcrafted kitchen cabinets, bathroom vanities & storage solutions built with premium materials. Schedule your free consultation.',
+    'Millwood Cabinetry builds custom cabinetry in Springfield, MO. Handcrafted kitchen cabinets, bathroom vanities & storage solutions built with premium materials. Schedule your free consultation.',
   alternates: {
     canonical: 'https://millwood-cabinetry.com/',
   },
@@ -31,14 +32,6 @@ const services = [
     image: '/images/gallery/veto.jpg',
     href: '/service/custom-storage-solutions/',
   },
-]
-
-const projects = [
-  { image: '/images/gallery/417 build.jpg', alt: 'Custom open-concept kitchen cabinets by Millwood Cabinetry Springfield MO' },
-  { image: '/images/gallery/DR HCH.jpg', alt: 'Luxury styled kitchen cabinetry by Millwood Springfield MO' },
-  { image: '/images/gallery/ap siler.jpg', alt: 'Rustic beam kitchen with custom cabinets Springfield MO' },
-  { image: '/images/gallery/hickory.jpg', alt: 'Modern white and oak kitchen cabinets by Millwood Cabinetry' },
-  { image: '/images/gallery/veto 9.jpg', alt: 'Custom bathroom vanity with freestanding tub Springfield Missouri' },
 ]
 
 const process_steps = [
@@ -194,46 +187,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Projects Grid */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-sm uppercase tracking-[0.2em] text-gray-500 mb-3">Our Work</p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Featured Projects
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Every space we transform is a testament to our craftsmanship and your unique vision.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {projects.map((project, idx) => (
-              <Link
-                key={idx}
-                href="/gallery/"
-                className="group relative overflow-hidden rounded-xl aspect-square"
-              >
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  sizes="(max-width: 768px) 50vw, 20vw"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors" />
-              </Link>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link
-              href="/gallery/"
-              className="inline-flex items-center px-8 py-3 bg-[#1a1a1a] text-white font-semibold rounded-full hover:bg-black transition-colors"
-            >
-              View Full Gallery
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FeaturedWork />
 
       {/* Our Method */}
       <section className="py-20 lg:py-28 bg-[#f7f7f7]">
