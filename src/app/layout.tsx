@@ -16,7 +16,7 @@ const SITE_URL = 'https://millwood-cabinetry.com'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Millwood Cabinetry | Custom Cabinetry in Springfield, MO',
+    default: 'Millwood Cabinetry | #1 Custom Cabinet Company in Springfield, MO',
     template: '%s | Millwood Cabinetry',
   },
   description:
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Millwood Cabinetry',
-    title: 'Millwood Cabinetry | Custom Cabinetry in Springfield, MO',
+    title: 'Millwood Cabinetry | #1 Custom Cabinet Company in Springfield, MO',
     description:
       'Luxury custom kitchen cabinets, bathroom vanities, and storage solutions handcrafted in Springfield, MO. Schedule your free consultation today.',
     images: [
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Millwood Cabinetry | Custom Cabinetry in Springfield, MO',
+    title: 'Millwood Cabinetry | #1 Custom Cabinet Company in Springfield, MO',
     description:
       'Luxury custom kitchen cabinets, bathroom vanities, and storage solutions handcrafted in Springfield, MO.',
     images: ['/images/og-image.jpg'],

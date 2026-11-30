@@ -1,13 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useScrollFrame } from '@/components/Motion'
 
 const slides = [
   {
     image: '/images/hero-img-1.jpg',
-    title: 'Custom Cabinetry, Built in Springfield',
+    title: '#1 Cabinet Company in Missouri',
     subtitle: 'Handcrafted luxury cabinetry for discerning homeowners',
   },
   {
@@ -29,6 +30,20 @@ const slides = [
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0)
+  const media = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
+
+  // As you scroll past the hero: photo drifts down and zooms, text lifts and fades.
+  useScrollFrame(() => {
+    const y = window.scrollY
+    const vh = window.innerHeight
+    if (y > vh * 1.2) return
+    if (media.current) media.current.style.transform = `translate3d(0, ${(y * 0.4).toFixed(1)}px, 0) scale(${(1 + (y / vh) * 0.15).toFixed(4)})`
+    if (content.current) {
+      content.current.style.transform = `translate3d(0, ${(-y * 0.25).toFixed(1)}px, 0)`
+      content.current.style.opacity = String(Math.max(0, 1 - y / (vh * 0.65)))
+    }
+  })
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -38,7 +53,8 @@ export default function HeroSlider() {
   }, [])
 
   return (
-    <section className="relative h-screen min-h-[600px] overflow-hidden">
+    <section className="relative h-screen min-h-[600px] overflow-hidden bg-black">
+      <div ref={media} className="absolute inset-0 will-change-transform">
       {slides.map((slide, idx) => (
         <div
           key={idx}
@@ -57,8 +73,9 @@ export default function HeroSlider() {
           <div className="absolute inset-0 bg-black/50" />
         </div>
       ))}
+      </div>
 
-      <div className="relative z-10 h-full flex items-center">
+      <div ref={content} className="relative z-10 h-full flex items-center will-change-transform">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-3xl">
             <p className="text-white/70 uppercase tracking-[0.3em] text-sm mb-4 font-medium">
@@ -93,6 +110,12 @@ export default function HeroSlider() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Scroll cue */}
+      <div className="absolute bottom-8 right-8 z-10 hidden md:flex flex-col items-center gap-3 text-white/70 text-xs uppercase tracking-[0.3em]">
+        <span className="[writing-mode:vertical-rl]">Scroll</span>
+        <span className="block w-px h-14 bg-white/70 scroll-cue" />
       </div>
 
       {/* Slide indicators */}
