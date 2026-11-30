@@ -1,12 +1,9 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
-
-interface GalleryImage {
-  src: string
-  alt: string
-}
+import Lightbox from '@/components/Lightbox'
+import { thumb, type GalleryImage } from '@/data/projects'
 
 interface GalleryGridProps {
   images: GalleryImage[]
@@ -14,39 +11,6 @@ interface GalleryGridProps {
 
 export default function GalleryGrid({ images }: GalleryGridProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
-
-  const closeLightbox = useCallback(() => setLightboxIdx(null), [])
-  const prev = useCallback(() => {
-    if (lightboxIdx !== null) {
-      setLightboxIdx((lightboxIdx - 1 + images.length) % images.length)
-    }
-  }, [lightboxIdx, images.length])
-  const next = useCallback(() => {
-    if (lightboxIdx !== null) {
-      setLightboxIdx((lightboxIdx + 1) % images.length)
-    }
-  }, [lightboxIdx, images.length])
-
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (lightboxIdx === null) return
-      if (e.key === 'Escape') closeLightbox()
-      if (e.key === 'ArrowLeft') prev()
-      if (e.key === 'ArrowRight') next()
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [lightboxIdx, closeLightbox, prev, next])
-
-  // Prevent body scroll when lightbox is open
-  useEffect(() => {
-    if (lightboxIdx !== null) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => { document.body.style.overflow = '' }
-  }, [lightboxIdx])
 
   return (
     <>
@@ -60,7 +24,7 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
           >
             <div className="relative overflow-hidden rounded-xl">
               <Image
-                src={image.src}
+                src={thumb(image.src)}
                 alt={image.alt}
                 width={600}
                 height={400}
@@ -73,53 +37,13 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
         ))}
       </div>
 
-      {/* Lightbox */}
       {lightboxIdx !== null && (
-        <div className="lightbox-overlay" onClick={closeLightbox}>
-          <button
-            className="absolute top-4 right-4 text-white/80 hover:text-white z-10 p-2"
-            onClick={closeLightbox}
-            aria-label="Close lightbox"
-          >
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-
-          <button
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white z-10 p-2"
-            onClick={(e) => { e.stopPropagation(); prev() }}
-            aria-label="Previous image"
-          >
-            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          <button
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white z-10 p-2"
-            onClick={(e) => { e.stopPropagation(); next() }}
-            aria-label="Next image"
-          >
-            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          <div className="max-w-5xl max-h-[90vh] mx-4" onClick={(e) => e.stopPropagation()}>
-            <Image
-              src={images[lightboxIdx].src}
-              alt={images[lightboxIdx].alt}
-              width={1200}
-              height={800}
-              className="max-h-[85vh] w-auto h-auto object-contain rounded-lg"
-              priority
-            />
-            <p className="text-white/70 text-center mt-3 text-sm">
-              {images[lightboxIdx].alt} · {lightboxIdx + 1} / {images.length}
-            </p>
-          </div>
-        </div>
+        <Lightbox
+          images={images}
+          index={lightboxIdx}
+          onChange={setLightboxIdx}
+          onClose={() => setLightboxIdx(null)}
+        />
       )}
     </>
   )

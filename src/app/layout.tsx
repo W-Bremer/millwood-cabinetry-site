@@ -164,11 +164,6 @@ const localBusinessJsonLd = {
       },
     ],
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5',
-    reviewCount: '47',
-  },
 }
 
 // Organization JSON-LD
