@@ -7,22 +7,22 @@ import { useScrollFrame } from '@/components/Motion'
 
 const slides = [
   {
-    image: '/images/hero-img-1.jpg',
+    image: '/images/gallery/modern-black-oak/05.jpg',
     title: '#1 Cabinet Company in Missouri',
     subtitle: 'Handcrafted luxury cabinetry for discerning homeowners',
   },
   {
-    image: '/images/hero-img-2.jpg',
+    image: '/images/gallery/white-oak-arches/03.jpg',
     title: 'Elevate Your Home With Bespoke Cabinetry',
     subtitle: 'Custom designs that reflect your unique style',
   },
   {
-    image: '/images/gallery/modern-black-oak/05.jpg',
+    image: '/images/hero-img-1.jpg',
     title: 'Designed, Built & Installed by Our Team',
     subtitle: 'Kitchens, wet bars, vanities and built-ins — start to finish',
   },
   {
-    image: '/images/gallery/white-oak-arches/03.jpg',
+    image: '/images/hero-img-2.jpg',
     title: 'Made for the Way You Live',
     subtitle: 'Thoughtful storage and lasting finishes in every room',
   },
