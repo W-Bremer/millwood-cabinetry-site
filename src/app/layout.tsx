@@ -100,7 +100,7 @@ const localBusinessJsonLd = {
   description:
     'Luxury custom kitchen cabinets, bathroom vanities, and storage solutions handcrafted in Springfield, MO.',
   url: SITE_URL,
-  telephone: '+14178392438',
+  telephone: '+14172005300',
   email: 'sales@millwood-cabinetry.com',
   image: `${SITE_URL}/images/og-image.jpg`,
   logo: `${SITE_URL}/images/logo.png`,
@@ -175,7 +175,7 @@ const organizationJsonLd = {
   logo: `${SITE_URL}/images/logo.png`,
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+14178392438',
+    telephone: '+14172005300',
     contactType: 'sales',
     areaServed: 'US',
     availableLanguage: 'English',

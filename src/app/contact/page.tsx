@@ -5,13 +5,13 @@ import PageHero from '@/components/PageHero'
 export const metadata: Metadata = {
   title: 'Contact Millwood Cabinetry — Free Consultation Springfield MO',
   description:
-    'Schedule your free consultation with Millwood Cabinetry in Springfield, MO. Call (417) 839-2438 or fill out our form for custom kitchen cabinets, bathroom vanities, and storage solutions.',
+    'Schedule your free consultation with Millwood Cabinetry in Springfield, MO. Call (417) 200-5300 or fill out our form for custom kitchen cabinets, bathroom vanities, and storage solutions.',
   alternates: {
     canonical: 'https://millwood-cabinetry.com/contact/',
   },
   openGraph: {
     title: 'Contact Millwood Cabinetry — Free Consultation Springfield MO',
-    description: 'Schedule your free consultation. Call (417) 839-2438 for custom cabinetry.',
+    description: 'Schedule your free consultation. Call (417) 200-5300 for custom cabinetry.',
     url: 'https://millwood-cabinetry.com/contact/',
   },
 }
@@ -24,8 +24,8 @@ const contactInfo = [
       </svg>
     ),
     title: 'Phone Number',
-    value: '+1 (417) 839-2438',
-    href: 'tel:+14178392438',
+    value: '+1 (417) 200-5300',
+    href: 'tel:+14172005300',
   },
   {
     icon: (
