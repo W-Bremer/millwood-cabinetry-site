@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 const process_steps = [
   {
     num: '01',
-    title: 'Inspiration & Consultation',
-    desc: 'It starts with you. We dive deep into your ideas, needs, style preferences, and budget during a personalized consultation. Bring your dreams, photos, or just an open mind – we\'re here to listen and inspire.',
+    title: 'Inspiration & Discovery',
+    desc: 'It starts with you. We dive deep into your ideas, needs, style preferences, and budget during a one-on-one design meeting. Bring your dreams, photos, or just an open mind – we\'re here to listen and inspire.',
   },
   {
     num: '02',
@@ -231,7 +231,7 @@ export default function About() {
             href="/contact/"
             className="inline-flex items-center px-10 py-4 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors text-lg"
           >
-            GET A QUOTE
+            Start Your Project
           </Link>
         </div>
       </section>

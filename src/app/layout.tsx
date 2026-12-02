@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: 'Millwood Cabinetry',
     title: 'Millwood Cabinetry | #1 Custom Cabinet Company in Springfield, MO',
     description:
-      'Luxury custom kitchen cabinets, bathroom vanities, and storage solutions handcrafted in Springfield, MO. Schedule your free consultation today.',
+      'Luxury custom kitchen cabinets, bathroom vanities, and storage solutions handcrafted in Springfield, MO. Start your project today.',
     images: [
       {
         url: '/images/og-image.jpg',

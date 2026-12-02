@@ -9,7 +9,7 @@ import { Reveal, Parallax, ScrollMarquee } from '@/components/Motion'
 export const metadata: Metadata = {
   title: 'Millwood Cabinetry | #1 Custom Cabinet Company in Springfield, MO',
   description:
-    'Millwood Cabinetry is Springfield, MO\'s premier custom cabinet maker. Handcrafted kitchen cabinets, bathroom vanities & storage solutions built with premium materials. Schedule your free consultation.',
+    'Millwood Cabinetry is Springfield, MO\'s premier custom cabinet maker. Handcrafted kitchen cabinets, bathroom vanities & storage solutions built with premium materials.',
   alternates: {
     canonical: 'https://millwood-cabinetry.com/',
   },
@@ -39,8 +39,8 @@ const services = [
 const process_steps = [
   {
     num: '01',
-    title: 'Inspiration & Consultation',
-    desc: 'It starts with you. We dive deep into your ideas, needs, style preferences, and budget during a personalized consultation.',
+    title: 'Inspiration & Discovery',
+    desc: 'It starts with you. We dive deep into your ideas, needs, style preferences, and budget during a one-on-one design meeting.',
   },
   {
     num: '02',
@@ -263,7 +263,7 @@ export default function Home() {
             href="/contact/"
             className="inline-flex items-center px-10 py-4 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors text-lg"
           >
-            GET A QUOTE
+            Start Your Project
           </Link>
         </Reveal>
       </section>

@@ -99,7 +99,7 @@ export default function HeroSlider() {
                 href="/contact/"
                 className="inline-flex items-center px-8 py-3.5 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors"
               >
-                Get a Quote
+                Start Your Project
               </Link>
               <Link
                 href="/gallery/"
