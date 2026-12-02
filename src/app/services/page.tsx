@@ -6,7 +6,7 @@ import PageHero from '@/components/PageHero'
 export const metadata: Metadata = {
   title: 'Custom Cabinetry Services — Kitchen Cabinets, Vanities & Storage | Millwood',
   description:
-    'Explore Millwood Cabinetry\'s custom services: kitchen cabinets, bathroom vanities, and built-in storage solutions. Handcrafted with premium materials in Springfield, MO. Free consultations available.',
+    'Explore Millwood Cabinetry\'s custom services: kitchen cabinets, bathroom vanities, and built-in storage solutions. Handcrafted with premium materials in Springfield, MO.',
   alternates: {
     canonical: 'https://millwood-cabinetry.com/services/',
   },
@@ -42,11 +42,11 @@ const steps = [
   {
     num: '01',
     title: 'We Visit You at Home',
-    desc: 'Schedule a complimentary in-home consultation where we measure, brainstorm, and translate your lifestyle into custom cabinetry goals together.',
+    desc: 'It begins with an in-home visit where we measure, brainstorm, and translate your lifestyle into custom cabinetry goals together.',
   },
   {
     num: '02',
-    title: 'We Design & Quote',
+    title: 'We Design & Plan',
     desc: 'We will use the measurements we took of your space to put together preliminary designs...until perfection feels inevitable for you.',
   },
   {
@@ -173,7 +173,7 @@ export default function Services() {
             href="/contact/"
             className="inline-flex items-center px-10 py-4 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors text-lg"
           >
-            GET A QUOTE
+            Start Your Project
           </Link>
         </div>
       </section>

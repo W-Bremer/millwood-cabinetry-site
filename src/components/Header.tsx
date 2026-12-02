@@ -79,7 +79,7 @@ export default function Header() {
             href="/contact/"
             className="hidden lg:inline-flex items-center px-6 py-2.5 bg-white text-black text-sm font-semibold rounded-full hover:bg-gray-200 transition-colors"
           >
-            Get a Quote
+            Start a Project
           </Link>
 
           {/* Mobile toggle */}
@@ -147,7 +147,7 @@ export default function Header() {
               className="block mt-4 text-center px-6 py-3 bg-white text-black font-semibold rounded-full"
               onClick={() => setMobileOpen(false)}
             >
-              Get a Quote
+              Start a Project
             </Link>
           </div>
         </div>

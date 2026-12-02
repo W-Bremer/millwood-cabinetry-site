@@ -4,13 +4,13 @@ import ServicePage from '@/components/ServicePage'
 export const metadata: Metadata = {
   title: 'Custom Kitchen Cabinets Springfield MO — Handcrafted Luxury | Millwood',
   description:
-    'Premium custom kitchen cabinets handcrafted in Springfield, MO. From modern to farmhouse styles, Millwood Cabinetry delivers flawless fit, premium materials & expert installation. Free consultation.',
+    'Premium custom kitchen cabinets handcrafted in Springfield, MO. From modern to farmhouse styles, Millwood Cabinetry delivers flawless fit, premium materials & expert installation.',
   alternates: {
     canonical: 'https://millwood-cabinetry.com/service/kitchen-cabinets/',
   },
   openGraph: {
     title: 'Custom Kitchen Cabinets Springfield MO | Millwood Cabinetry',
-    description: 'Premium custom kitchen cabinets handcrafted in Springfield, MO. Free consultation available.',
+    description: 'Premium custom kitchen cabinets handcrafted in Springfield, MO.',
     url: 'https://millwood-cabinetry.com/service/kitchen-cabinets/',
   },
 }

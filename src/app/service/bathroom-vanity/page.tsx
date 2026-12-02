@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Custom Bathroom Vanities Springfield MO | Millwood Cabinetry',
-    description: 'Bespoke bathroom vanities handcrafted in Springfield, MO. Free consultation available.',
+    description: 'Bespoke bathroom vanities handcrafted in Springfield, MO.',
     url: 'https://millwood-cabinetry.com/service/bathroom-vanity/',
   },
 }

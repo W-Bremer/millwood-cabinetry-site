@@ -4,7 +4,7 @@ import ServicePage from '@/components/ServicePage'
 export const metadata: Metadata = {
   title: 'Custom Storage Solutions Springfield MO — Closets, Built-Ins & More | Millwood',
   description:
-    'Custom storage solutions in Springfield, MO. Walk-in closets, built-in entertainment centers, mudroom storage & pantry systems handcrafted by Millwood Cabinetry. Free design consultation.',
+    'Custom storage solutions in Springfield, MO. Walk-in closets, built-in entertainment centers, mudroom storage & pantry systems handcrafted by Millwood Cabinetry.',
   alternates: {
     canonical: 'https://millwood-cabinetry.com/service/custom-storage-solutions/',
   },
